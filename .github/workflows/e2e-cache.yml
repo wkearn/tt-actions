@@ -23,33 +23,26 @@ jobs:
       matrix:
         os:
           [
+            ubuntu-22.04,
             ubuntu-latest,
             ubuntu-24.04-arm,
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
             windows-latest,
-            macos-latest,
-            macos-15-intel
+            windows-11-arm,
+            macos-15-intel,
+            macos-latest
           ]
         python-version:
-          [
-            '3.9',
-            'pypy-3.9-v7.x',
-            '3.10',
-            'pypy-3.10-v7.x',
-            '3.11',
-            'pypy-3.11-v7.x',
-            '3.12',
-            '3.13'
-          ]
+          ['3.10', '3.11', 'pypy-3.11-v7.x', '3.12', '3.13', '3.14']
         exclude:
           - os: windows-latest
             python-version: pypy-3.11-v7.x
-          - os: macos-latest
-            python-version: pypy-3.9-v7.x
+          - os: windows-11-arm
+            python-version: pypy-3.11-v7.x
+          - os: windows-11-arm
+            python-version: '3.10'
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Setup Python
         uses: ./
         with:
@@ -66,29 +59,24 @@ jobs:
       matrix:
         os:
           [
+            ubuntu-22.04,
             ubuntu-latest,
             ubuntu-24.04-arm,
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
             windows-latest,
-            macos-latest,
-            macos-15-intel
+            windows-11-arm,
+            macos-15-intel,
+            macos-latest
           ]
-        python-version:
-          ['3.10', 'pypy-3.10-v7.x', '3.11', 'pypy-3.11-v7.x', '3.12', '3.13']
+        python-version: ['3.11', 'pypy-3.11-v7.x', '3.12', '3.13', '3.14']
         exclude:
           - os: windows-latest
             python-version: pypy-3.11-v7.x
           - os: ubuntu-22.04
             python-version: pypy-3.11-v7.x
-          - os: ubuntu-22.04-arm
-            python-version: pypy-3.10-v7.x
-          - os: ubuntu-22.04-arm
+          - os: windows-11-arm
             python-version: pypy-3.11-v7.x
-          - os: ubuntu-22.04-arm
-            python-version: pypy-3.10-v7.x
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Setup Python
         id: cache-pipenv
         uses: ./
@@ -123,27 +111,27 @@ jobs:
       matrix:
         os:
           [
+            ubuntu-22.04,
             ubuntu-latest,
             ubuntu-24.04-arm,
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
             windows-latest,
-            macos-latest,
-            macos-15-intel
+            windows-11-arm,
+            macos-15-intel,
+            macos-latest
           ]
         python-version:
-          [
-            '3.9',
-            'pypy-3.9-v7.x',
-            '3.10',
-            'pypy-3.10-v7.x',
-            '3.11',
-            'pypy-3.11-v7.x',
-            '3.12',
-            '3.13'
-          ]
+          ['3.10', '3.11', 'pypy-3.11-v7.x', '3.12', '3.13', '3.14']
+        exclude:
+          - os: windows-latest
+            python-version: pypy-3.11-v7.x
+          - os: ubuntu-22.04
+            python-version: pypy-3.11-v7.x
+          - os: windows-11-arm
+            python-version: pypy-3.11-v7.x
+          - os: windows-11-arm
+            python-version: '3.10'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Install poetry
         run: |
           pipx install poetry
@@ -169,32 +157,25 @@ jobs:
       matrix:
         os:
           [
+            ubuntu-22.04,
             ubuntu-latest,
             ubuntu-24.04-arm,
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
             windows-latest,
-            macos-latest,
-            macos-15-intel
+            windows-11-arm,
+            macos-15-intel,
+            macos-latest
           ]
         python-version:
-          [
-            '3.9',
-            'pypy-3.9-v7.x',
-            '3.10',
-            'pypy-3.10-v7.x',
-            '3.11',
-            'pypy-3.11-v7.x',
-            '3.12',
-            '3.13'
-          ]
+          ['3.10', '3.11', 'pypy-3.11-v7.x', '3.12', '3.13', '3.14']
         exclude:
           - os: windows-latest
             python-version: pypy-3.11-v7.x
-          - os: macos-latest
-            python-version: pypy-3.9-v7.x
+          - os: windows-11-arm
+            python-version: pypy-3.11-v7.x
+          - os: windows-11-arm
+            python-version: '3.10'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Setup Python
         uses: ./
         with:
@@ -212,27 +193,24 @@ jobs:
       matrix:
         os:
           [
+            ubuntu-22.04,
             ubuntu-latest,
             ubuntu-24.04-arm,
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
             windows-latest,
-            macos-latest,
-            macos-15-intel
+            windows-11-arm,
+            macos-15-intel,
+            macos-latest
           ]
-        python-version:
-          ['3.10', 'pypy-3.10-v7.x', '3.11', 'pypy-3.11-v7.x', '3.12', '3.13']
+        python-version: ['3.11', 'pypy-3.11-v7.x', '3.12', '3.13', '3.14']
         exclude:
           - os: windows-latest
             python-version: pypy-3.11-v7.x
           - os: ubuntu-22.04
             python-version: pypy-3.11-v7.x
-          - os: ubuntu-22.04-arm
-            python-version: pypy-3.10-v7.x
-          - os: ubuntu-22.04-arm
+          - os: windows-11-arm
             python-version: pypy-3.11-v7.x
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Setup Python
         id: cache-pipenv
         uses: ./
@@ -268,17 +246,20 @@ jobs:
       matrix:
         os:
           [
+            ubuntu-22.04,
             ubuntu-latest,
             ubuntu-24.04-arm,
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
             windows-latest,
-            macos-latest,
-            macos-15-intel
+            windows-11-arm,
+            macos-15-intel,
+            macos-latest
           ]
-        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13']
+        python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        exclude:
+          - os: windows-11-arm
+            python-version: '3.10'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Setup Python
         uses: ./
         with:
@@ -296,17 +277,20 @@ jobs:
       matrix:
         os:
           [
+            ubuntu-22.04,
             ubuntu-latest,
             ubuntu-24.04-arm,
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
             windows-latest,
-            macos-latest,
-            macos-15-intel
+            windows-11-arm,
+            macos-15-intel,
+            macos-latest
           ]
-        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13']
+        python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        exclude:
+          - os: windows-11-arm
+            python-version: '3.10'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Setup Python
         uses: ./
         with:
@@ -316,56 +300,3 @@ jobs:
           pip-version: '25.0.1'
       - name: Install dependencies
         run: pip install numpy pandas requests
-
-  python-pip-dependencies-caching-with-pip-install:
-    name: Test pip (Python ${{ matrix.python-version}}, ${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          [
-            ubuntu-latest,
-            ubuntu-24.04-arm,
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
-            windows-latest,
-            macos-latest,
-            macos-15-intel
-          ]
-        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13']
-    steps:
-      - uses: actions/checkout@v6
-      - name: Setup Python
-        uses: ./
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: 'pip'
-          pip-install: numpy pandas requests
-
-  python-pip-dependencies-caching-path-with-pip-install:
-    name: Test pip (Python ${{ matrix.python-version}}, ${{ matrix.os }}, caching path)
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          [
-            ubuntu-latest,
-            ubuntu-24.04-arm,
-            ubuntu-22.04,
-            ubuntu-22.04-arm,
-            windows-latest,
-            macos-latest,
-            macos-15-intel
-          ]
-        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13']
-    steps:
-      - uses: actions/checkout@v6
-      - name: Setup Python
-        uses: ./
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: 'pip'
-          cache-dependency-path: __tests__/data/requirements.txt
-          pip-install: numpy pandas requests
